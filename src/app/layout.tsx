@@ -2,14 +2,14 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Daddy's Music Library",
-  description: "A personal music library for listening and downloading.",
+  title: "Benanza Zisuh Denis’ Music Library",
+  description: "A personal music collection celebrating family, culture and memories.",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#f5efe3",
 };
 
 export default function RootLayout({
