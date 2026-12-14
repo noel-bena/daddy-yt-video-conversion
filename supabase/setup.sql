@@ -50,8 +50,14 @@ create policy "Admins can delete tracks"
     exists (select 1 from public.library_admins where user_id = (select auth.uid()))
   );
 
--- The library_admins table is not readable or writable from the client.
--- Only the database owner (SQL editor) manages its entries.
+-- An administrator can read only their own membership row. This is needed
+-- for the admin checks in the track and storage policies below.
+create policy "Admins can view own admin record"
+  on public.library_admins for select
+  to authenticated
+  using (user_id = (select auth.uid()));
+
+-- Admin membership is managed only from the SQL editor, not from the client.
 
 -- Private bucket for MP3 files.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
