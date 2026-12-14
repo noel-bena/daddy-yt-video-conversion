@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Daddy's Audio Converter",
-  description: "Convert audio from media files you have permission to use.",
+  title: "Daddy's Music Library",
+  description: "A personal music library for listening and downloading.",
 };
 
 export const viewport: Viewport = {
