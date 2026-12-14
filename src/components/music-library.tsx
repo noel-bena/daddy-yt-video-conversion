@@ -61,36 +61,36 @@ export default function MusicLibrary() {
 
   return (
     <section className="w-full max-w-3xl">
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-6 flex flex-col gap-3 border-b border-[#d8c7a9] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="text-sm font-medium text-neutral-500">Your collection</p>
-          <h2 className="text-2xl font-semibold tracking-tight text-neutral-950">All music</h2>
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#9a6246]">Your collection</p>
+          <h2 className="mt-1 font-serif text-3xl font-semibold tracking-tight text-[#30271f]">The music archive</h2>
         </div>
-        <div className="flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-3 py-2 text-sm text-neutral-500">
-          <span aria-hidden="true">♫</span>
+        <div className="flex items-center gap-2 self-start rounded-full border border-[#d8c7a9] bg-[#eee4d2] px-4 py-2 text-sm text-[#65594b] sm:self-auto">
+          <span aria-hidden="true" className="text-[#8b4b35]">♫</span>
           {tracks.length} {tracks.length === 1 ? "song" : "songs"}
         </div>
       </div>
 
-      <label className="mb-5 flex items-center gap-3 rounded-xl border border-neutral-200 bg-white px-4 py-3">
-        <span aria-hidden="true" className="text-neutral-400">⌕</span>
+      <label className="mb-5 flex items-center gap-3 rounded-xl border border-[#d8c7a9] bg-[#fffaf1] px-4 py-3 shadow-sm focus-within:border-[#9a6246]">
+        <span aria-hidden="true" className="text-[#9a6246]">⌕</span>
         <input
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search songs or artists"
-          className="w-full bg-transparent text-sm outline-none placeholder:text-neutral-400"
+          className="w-full bg-transparent text-sm text-[#30271f] outline-none placeholder:text-[#a39583]"
           aria-label="Search songs or artists"
         />
       </label>
 
-      {loading && <div className="rounded-2xl border border-neutral-200 bg-white p-8 text-center text-sm text-neutral-500">Loading your music…</div>}
-      {error && <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm text-red-700">{error}</div>}
+      {loading && <div className="rounded-2xl border border-[#d8c7a9] bg-[#fffaf1] p-8 text-center text-sm text-[#766957]">Loading your music…</div>}
+      {error && <div role="alert" className="rounded-xl border border-[#d8b5a6] bg-[#f8e9e2] p-4 text-sm text-[#873e2d]">{error}</div>}
 
       {!loading && !error && filteredTracks.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-neutral-300 bg-white px-6 py-14 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-neutral-100 text-2xl text-neutral-500">♫</div>
-          <h3 className="font-semibold text-neutral-900">{tracks.length === 0 ? "Your library is waiting" : "No matching songs"}</h3>
-          <p className="mt-1 text-sm text-neutral-500">
+        <div className="rounded-2xl border border-dashed border-[#c9b693] bg-[#fffaf1] px-6 py-14 text-center">
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-[#e9dfcc] text-2xl text-[#8b4b35]">♫</div>
+          <h3 className="font-serif text-xl font-semibold text-[#30271f]">{tracks.length === 0 ? "Your library is waiting" : "No matching songs"}</h3>
+          <p className="mt-1 text-sm text-[#766957]">
             {tracks.length === 0 ? "Music added by the library administrator will appear here." : "Try another song title or artist."}
           </p>
         </div>
@@ -98,26 +98,26 @@ export default function MusicLibrary() {
 
       <div className="space-y-3">
         {filteredTracks.map((track) => (
-          <article key={track.id} className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
+          <article key={track.id} className="rounded-2xl border border-[#ddceb4] bg-[#fffaf1] p-4 shadow-[0_3px_12px_rgba(68,48,28,0.05)] transition-colors hover:border-[#b98b5a]">
             <div className="flex items-start gap-3">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-neutral-950 text-xl text-white">♫</div>
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#c69b61] bg-[#344b3b] text-xl text-[#f7edda]">♫</div>
               <div className="min-w-0 flex-1">
-                <h3 className="truncate font-semibold text-neutral-950">{track.title}</h3>
-                <p className="mt-0.5 truncate text-sm text-neutral-500">{track.artist || "Unknown artist"}</p>
+                <h3 className="truncate font-semibold text-[#30271f]">{track.title}</h3>
+                <p className="mt-0.5 truncate text-sm text-[#837461]">{track.artist || "Unknown artist"}</p>
               </div>
               <a
                 href={track.downloadUrl}
-                className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-neutral-950 px-3 text-sm font-semibold text-white hover:bg-neutral-800"
+                className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl bg-[#8b4b35] px-3 text-sm font-semibold text-white hover:bg-[#713a2a]"
                 aria-label={`Download ${track.title}`}
               >
                 Download
               </a>
             </div>
-            <audio controls preload="none" src={track.playUrl} className="mt-4 w-full" />
+            <audio controls preload="none" src={track.playUrl} className="mt-4 w-full accent-[#8b4b35]" />
           </article>
         ))}
       </div>
-      <button type="button" onClick={() => void loadTracks()} className="mt-6 w-full rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-neutral-600 hover:bg-neutral-50">
+      <button type="button" onClick={() => void loadTracks()} className="mt-6 w-full rounded-xl border border-[#c9b693] bg-[#eee4d2] px-4 py-3 text-sm font-semibold text-[#514333] hover:bg-[#e6d8bf]">
         Refresh library
       </button>
     </section>
